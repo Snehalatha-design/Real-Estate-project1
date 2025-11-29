@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropIQ - Service Details</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --skyblue: #0ea5e9;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* Transparent background logo + wordmark */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 520px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      text-align: center;
+      font-size: 180px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--black);
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: -1;
+      white-space: nowrap;
+    }
+
+    /* Typography */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: Georgia, serif;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+    }
+
+    p,
+    span,
+    li,
+    a,
+    button {
+      font-size: 15px;
+      font-family: Georgia, serif;
+    }
+
+    p {
+      margin-bottom: 10px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    /* Single smooth animation for the main area */
+    .page-fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* NAVBAR – sticky, dark */
+     .navbar {
+      background-color: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .navbar-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #0ea5e9;
+      background-color: transparent;
+    }
+
+    .navbar-nav {
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 8px;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .nav-link i {
+      margin-right: 6px;
+    }
+
+    .navbar-toggler {
+      border-color: var(--white);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      .navbar-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .navbar-brand span {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        margin: 0 4px;
+        letter-spacing: 0.09em;
+        padding: 5px 6px;
+      }
+    }
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .dropdown-menu-dark .dropdown-item:hover,
+    .dropdown-menu-dark .dropdown-item:focus {
+      background-color: var(--skyblue);
+      color: var(--black);
+    }
+
+    /* Small responsive tweaks */
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      .navbar-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .navbar-brand span {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        margin: 0 4px;
+        letter-spacing: 0.09em;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .navbar-register-btn {
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+
+      .navbar-register-btn span {
+        display: none;
+      }
+
+      .navbar-register-btn i {
+        margin-right: 0;
+      }
+
+      body::after {
+        font-size: 120px;
+        letter-spacing: 0.2em;
+      }
+    }
+
+    @media (min-width: 1400px) {
+      body::after {
+        font-size: 220px;
+      }
+    }
+
+    /* Generic section tag */
+    .section-tag {
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      /* color: var(--skyblue); */
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    /* SECTION 1 – HERO SPLIT */
+  
+    .service-hero-wrapper p {
+      max-width: 650px;
+    }
+
+    .service-hero-image {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--black);
+    }
+
+    .service-hero-image img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-meta-row {
+      margin-top: 16px;
+      row-gap: 10px;
+    }
+
+    .service-meta-item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--black);
+      background-color: var(--white);
+    }
+
+    .service-meta-item span {
+      display: block;
+    }
+
+    .service-meta-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--skyblue);
+      margin-bottom: 4px;
+    }
+
+    .service-meta-value {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .service-hero-cta-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .service-hero-btn-main,
+    .service-hero-btn-ghost {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 9px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--black);
+      background-color: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .service-hero-btn-main {
+      border-color: var(--skyblue);
+      background-color: var(--skyblue);
+      color: var(--black);
+    }
+
+    .service-hero-btn-main:hover {
+      background-color: var(--black);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .service-hero-btn-ghost:hover {
+      background-color: var(--black);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    /* SECTION 2 – CIRCLE DESIGN: SERVICE COMPASS */
+    .compass-wrapper {
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black);
+    }
+
+    .compass-text p {
+      max-width: 600px;
+    }
+
+    .service-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      border: 2px solid var(--skyblue);
+      margin: 0 auto;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-circle-center {
+      text-align: center;
+      max-width: 180px;
+    }
+
+    .service-circle-center h3 {
+      margin-bottom: 4px;
+    }
+
+    .service-circle-center span {
+      display: block;
+    }
+
+    .service-circle-badge {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 1px solid var(--white);
+      background-color: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .service-circle-badge span {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .badge-top {
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .badge-left {
+      bottom: 0;
+      left: -10px;
+    }
+
+    .badge-right {
+      bottom: 0;
+      right: -10px;
+    }
+
+    .compass-pill-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .compass-pill {
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid var(--black);
+      background-color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .compass-pill i {
+      font-size: 16px;
+    }
+
+    .compass-pill:hover {
+      background-color: var(--skyblue);
+      color: var(--black);
+      transform: translateY(-1px);
+    }
+
+    /* SECTION 3 – METRIC CHART STYLE */
+  
+
+    .metric-row {
+      margin-bottom: 16px;
+    }
+
+    .metric-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .metric-label-line span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .metric-label-line span:last-child {
+      font-weight: 700;
+    }
+
+    .metric-bar-track {
+      width: 100%;
+      border-radius: 999px;
+      border: 1px solid var(--black);
+      height: 10px;
+      overflow: hidden;
+      background-color: var(--white);
+    }
+
+    .metric-bar-fill {
+      height: 100%;
+      background-color: var(--skyblue);
+    }
+
+    .w-70 {
+      width: 70%;
+    }
+
+    .w-80 {
+      width: 80%;
+    }
+
+    .w-60 {
+      width: 60%;
+    }
+
+    .metrics-note {
+      margin-top: 10px;
+      max-width: 520px;
+    }
+
+    .metric-side-box {
+      border-radius: 16px;
+      border: 1px solid var(--black);
+      padding: 16px 18px;
+      background-color: var(--white);
+    }
+
+    .metric-side-box ul {
+      padding-left: 18px;
+      margin-bottom: 0;
+    }
+
+    /* SECTION 4 – ARROW SLIDER SERVICES LIST */
+    .scroll-services-wrapper {
+      border-top: 1px solid var(--black);
+      border-bottom: 1px solid var(--black);
+    }
+
+    .service-slider {
+      display: flex;
+      align-items: center;
+      /* center arrows vertically */
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .slider-arrow {
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--black);
+      background-color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .slider-arrow:hover {
+      background-color: var(--skyblue);
+      color: var(--black);
+      transform: translateY(-1px);
+    }
+
+    .service-slider-viewport {
+      position: relative;
+      flex: 0 1 420px;
+      /* center and give fixed-ish width */
+      min-height: 170px;
+
+    }
+
+    .service-scroll-card {
+      border-radius: 18px;
+      border: 1px solid var(--black);
+      padding: 16px 18px;
+      background-color: var(--white);
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .service-scroll-card.active {
+      opacity: 1;
+      pointer-events: auto;
+      align-items: center;
+    }
+
+    .service-scroll-card h4 {
+      margin-bottom: 6px;
+    }
+
+    .service-scroll-card span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--skyblue);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .service-slider-counter {
+      margin-top: 8px;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    @media (max-width: 575.98px) {
+      .service-slider {
+        flex-direction: row;
+      }
+
+      .service-slider-viewport {
+        flex-basis: 100%;
+      }
+    }
+
+    /* SECTION 5 – FAQ */
+    .faq-wrapper {
+      background-color: var(--white);
+    }
+
+    .faq-intro {
+      max-width: 640px;
+      margin: 0 auto 20px;
+      text-align: center;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--black);
+      border-radius: 0 !important;
+      background-color: var(--white);
+    }
+
+    .accordion-button {
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      font-family: Georgia, serif;
+    }
+
+    .accordion-button:not(.collapsed) {
+      background-color: var(--skyblue);
+      color: var(--black);
+      box-shadow: none;
+    }
+
+    .accordion-button:focus {
+      box-shadow: none;
+      border-color: var(--skyblue);
+    }
+
+    .accordion-body {
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+    }
+
+    .faq-subtitle {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--skyblue);
+      margin-bottom: 4px;
+    }
+
+    /* FOOTER – same model as existing */
+    .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 0;
+      border: 1px solid var(--skyblue);
+      background-color: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .footer-cta-btn i {
+      margin-left: 8px;
+    }
+
+    .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+    }
+
+    .main-footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--skyblue);
+    }
+
+    .footer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-left: 10%;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 15px;
+    }
+
+    .footer-links a:hover {
+      background-color: var(--skyblue);
+      color: var(--black);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social a {
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      padding: 6px;
+      border-radius: 50%;
+      font-size: 15px;
+    }
+
+    .footer-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border-color: var(--white);
+      margin: 12px 0 10px;
+    }
+
+    .footer-copy {
+      color: var(--white);
+      text-align: center;
+      font-size: 15px;
+    }
+
+    @media (max-width: 767.98px) {
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        margin-left: 0;
+      }
+    }
+
+    .slider-arrow.disabled {
+      opacity: 0.4;
+      cursor: default;
+      pointer-events: none;
+    }
+
+
+    /* DARK THEME OVERRIDES – only #000, #fff, #0ea5e9 */
+    html[data-theme="dark"] body {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] body::after {
+      color: var(--white);
+      opacity: 0.04;
+    }
+
+    html[data-theme="dark"] .navbar {
+      background-color: var(--black);
+    }
+
+    html[data-theme="dark"] .service-meta-item,
+    html[data-theme="dark"] .service-hero-image,
+    html[data-theme="dark"] .metric-side-box,
+    html[data-theme="dark"] .service-scroll-card,
+    html[data-theme="dark"] .accordion-item {
+      background-color: var(--black);
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] .service-hero-wrapper,
+    html[data-theme="dark"] .metrics-wrapper,
+    html[data-theme="dark"] .faq-wrapper {
+      background-color: var(--black);
+    }
+
+    html[data-theme="dark"] .compass-wrapper,
+    html[data-theme="dark"] .scroll-services-wrapper {
+      background-color: var(--black);
+      border-color: var(--white);
+    }
+
+    html[data-theme="dark"] .metric-bar-track {
+      background-color: var(--black);
+      border-color: var(--white);
+    }
+
+    html[data-theme="dark"] .service-circle {
+      border-color: var(--white);
+    }
+
+    html[data-theme="dark"] .service-circle-badge {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* fix: compass pills text visible in dark mode */
+    html[data-theme="dark"] .compass-pill {
+      background-color: var(--black);
+      border-color: var(--white);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] .compass-pill:hover {
+      background-color: var(--skyblue);
+      color: var(--black);
+    }
+
+    html[data-theme="dark"] .accordion-button {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] .accordion-button:not(.collapsed) {
+      background-color: var(--skyblue);
+      color: var(--black);
+    }
+
+    html[data-theme="dark"] .accordion-body {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn {
+      background-color: var(--black);
+      color: var(--white);
+      border-color: var(--skyblue);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    html[data-theme="dark"] .footer-links a,
+    html[data-theme="dark"] .footer-social a,
+    html[data-theme="dark"] .footer-copy {
+      color: var(--white);
+    }
+
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    text-align: center;
+  }
+
+  .navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center; 
+  }
+
+  .navbar-collapse .dropdown-menu {
+    min-width: 200px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+        margin-left: 51%;
+  }
+
+  .navbar-collapse .nav-link,
+  .navbar-collapse .dropdown-item {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.navbar-toggler {
+  border: 1px solid var(--white);
+  padding: .375rem .6rem;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.navbar-register-btn {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-xl">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html">
+      <img src="Images/colored-logo[1].png" alt="Compass Housing Society logo" class="navbar-logo">
+      <span>Compass Housing<br> Society</span>
+    </a>
+
+    <div class="d-flex align-items-center ms-auto order-lg-3">
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+        <i id="themeToggleIcon" class="bi bi-moon"></i>
+      </button>
+
+      <a href="registerscreen.html"
+         class="btn btn-outline-info d-none d-xl-inline-flex align-items-center gap-2 text-white navbar-register-btn"
+         title="Register">
+        <i class="bi bi-person"></i>
+        <span>Register</span>
+      </a>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+      <ul class="navbar-nav mx-auto mt-2 mt-xl-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
+            <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+            <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-info-circle"></i> Services
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html">Services</a></li>
+            <li><a class="dropdown-item" href="services2.html">Services Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-kanban"></i> Blog
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="blog2.html">Blog Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">
+            <i class="bi bi-patch-check-fill text-skyblue"></i> About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html"><i class="bi bi-telephone"></i> Contact</a>
+        </li>
+
+        <li class="nav-item d-xl-none mt-2">
+          <a href="registerscreen.html"
+             class="btn btn-outline-info d-flex align-items-center gap-2 w-100 text-white"
+             title="Register (mobile)">
+            <i class="bi bi-person"></i>
+            <span>Register</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+  <main class="page-fade-in">
+    <!-- SECTION 1: HERO + IMAGE SPLIT -->
+    <section class="service-hero-wrapper">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-7">
+            <h3 style="color: var(--skyblue);">End-to-end support for your next home purchase</h4>
+            <span class="section-tag"><b>Service · Residential portfolio advisory</b></span>
+            <p>
+              This service is built for buyers who want a clear pathway from shortlisting corridors to registering the
+              final unit. Every step is tuned for clarity on price, risk and livability instead of last-minute pressure.
+            </p>
+            <p>
+              We combine on-ground broker knowledge with structured investment thinking so that your home behaves like
+              a well-chosen asset, whether you live in it or rent it out.
+            </p>
+
+            <div class="service-meta-row row">
+              <div class="col-sm-4">
+                <div class="service-meta-item">
+                  <span class="service-meta-label">Ideal profiles</span>
+                  <span class="service-meta-value">End users · Upgraders</span>
+                  <p>Families planning to close within the next 3–9 months.</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="service-meta-item">
+                  <span class="service-meta-label">Asset focus</span>
+                  <span class="service-meta-value">Apartments · Villas</span>
+                  <p>RERA-approved projects in key South Indian corridors.</p>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="service-meta-item">
+                  <span class="service-meta-label">Cities covered</span>
+                  <span class="service-meta-value">BLR · HYD · CHN</span>
+                  <p>With partner support in select emerging markets.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="service-hero-cta-row">
+             <a href="contact.html">
+               <button class="service-hero-btn-main">
+                <span>Book strategy call</span>
+                <i class="bi bi-arrow-right"></i>
+              </button>
+             </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="service-hero-image">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80"
+                alt="Advisor and clients reviewing real-estate floor plans">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CIRCLE DESIGN – SERVICE COMPASS -->
+    <section class="compass-wrapper">
+      <div class="container">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6 compass-text">
+            <h2 style="color: var(--skyblue);">Service compass for home buyers</h2>
+            <span class="section-tag"><b>Visual map</b></span>
+            <p>
+              Every engagement is anchored in three priorities: financial safety, quality of life and long-term
+              portfolio fit. The compass below is how we balance these forces for each decision you take.
+            </p>
+            <div class="compass-pill-row">
+              <div class="compass-pill">
+                <i class="bi bi-shield-check"></i>
+                <span>Risk-screened inventory</span>
+              </div>
+              <div class="compass-pill">
+                <i class="bi bi-heart-pulse"></i>
+                <span>Daily life comfort</span>
+              </div>
+              <div class="compass-pill">
+                <i class="bi bi-graph-up"></i>
+                <span>Upside potential</span>
+              </div>
+              <div class="compass-pill">
+                <i class="bi bi-people"></i>
+                <span>Family-first decisions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="service-circle">
+              <!-- Short, single-word style badges -->
+              <div class="service-circle-badge badge-top">
+                <span>Pricing</span>
+              </div>
+
+              <div class="service-circle-badge badge-left">
+                <span>Livability</span>
+              </div>
+
+              <div class="service-circle-badge badge-right">
+                <span>Portfolio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: METRIC CHART – SNAPSHOT -->
+    <section class="metrics-wrapper">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <h2 style="color: var(--skyblue);">What typically improves with this service</h2>
+            <span class="section-tag"><b>Snapshot</b></span>
+
+            <div class="metric-row">
+              <div class="metric-label-line">
+                <span>Price confidence</span>
+                <span>+20–25%</span>
+              </div>
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill w-80"></div>
+              </div>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-label-line">
+                <span>Time saved on visits</span>
+                <span>30–40 hours</span>
+              </div>
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill w-70"></div>
+              </div>
+            </div>
+
+            <div class="metric-row">
+              <div class="metric-label-line">
+                <span>Clarity on trade-offs</span>
+                <span>High</span>
+              </div>
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill w-60"></div>
+              </div>
+            </div>
+
+            <p class="metrics-note">
+              These are directional, based on past engagements. The goal is not to rush to a single “best” project but
+              to reach a decision where the trade-offs are explicit and accepted by all decision-makers.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="metric-side-box">
+              <span class="section-tag">Who benefits most</span>
+              <h3>Typical client profile</h3>
+              <ul>
+                <li>Dual-income households planning a purchase within 3–12 months.</li>
+                <li>Families choosing between 2–3 corridors or even 2 cities.</li>
+                <li>Buyers evaluating both under-construction and ready-to-move options.</li>
+                <li>Professionals who want a structured view instead of scattered site visits.</li>
+                <li>NRIs who need someone on-ground to filter hype from reality.</li>
+              </ul>
+              <p class="mt-3">
+                If your need is only to validate one project you already love, we can re-scope this into a lighter,
+                project-specific review.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ARROW SLIDER – SERVICE LIST -->
+    <section class="scroll-services-wrapper">
+      <div class="container">
+
+        <div class="text-center mb-3">
+          <h2 style="color: var(--skyblue);">Related services you can plug in</h2>
+          <span class="section-tag"><b>Service catalogue</b></span>
+        </div>
+
+        <div class="service-slider">
+          <button class="slider-arrow" type="button" id="servicePrev" aria-label="Previous service">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+
+          <div class="service-slider-viewport">
+            <article class="service-scroll-card active" data-index="0">
+              <span>Addon · Micro-service</span>
+              <h4>Rental yield scan</h4>
+              <p>Quick view of rental ranges and vacancy by corridor.</p>
+            </article>
+
+            <article class="service-scroll-card" data-index="1">
+              <span>Addon · Micro-service</span>
+              <h4>Resale risk review</h4>
+              <p>One-page snapshot of exit demand and price risk.</p>
+            </article>
+
+            <article class="service-scroll-card" data-index="2">
+              <span>Addon · Micro-service</span>
+              <h4>Floor-plan clinic</h4>
+              <p>Fast layout check for light, ventilation and flow.</p>
+            </article>
+
+            <article class="service-scroll-card" data-index="3">
+              <span>Addon · Micro-service</span>
+              <h4>Loan structure consult</h4>
+              <p>Simple EMI plan aligned with your income path.</p>
+            </article>
+
+            <article class="service-scroll-card" data-index="4">
+              <span>Addon · Micro-service</span>
+              <h4>Portfolio map session</h4>
+              <p>Single session to place this home in your wider plan.</p>
+            </article>
+
+            <article class="service-scroll-card" data-index="5">
+              <span>Addon · Micro-service</span>
+              <h4>Site visit planning</h4>
+              <p>Planned visit routes so you cover the right projects in less time.</p>
+            </article>
+          </div>
+
+          <button class="slider-arrow" type="button" id="serviceNext" aria-label="Next service">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+
+        <div class="service-slider-counter">
+          <span id="serviceIndex">1</span> / <span id="serviceTotal">6</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 5: FAQ – FREQUENTLY ASKED QUESTIONS -->
+    <section class="faq-wrapper">
+      <div class="container">
+        <div class="faq-intro">
+          <h2 style="color: var(--skyblue);">Answers before you schedule a call</h2>
+          <span class="section-tag"><b>Frequently asked questions</b></span>
+          <p>
+            A quick set of answers so you know how this advisory works before you book a call.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="mb-3">
+              <span class="faq-subtitle">Quick view</span>
+              <h6>Key clarifications clients ask in the first call</h6>
+            </div>
+
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faqOneHeading">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne"
+                    aria-expanded="true" aria-controls="faqOne">
+                    How is this different from a regular broker?
+                  </button>
+                </h2>
+                <div id="faqOne" class="accordion-collapse collapse show" aria-labelledby="faqOneHeading"
+                  data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    <p>
+                      A typical broker is paid by the developer and primarily focused on closing one transaction. Our
+                      advisory works on a clearly defined scope and fee, with the mandate to optimise your decision
+                      across corridors, projects and timing—not just to close today’s deal.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faqTwoHeading">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+                    What is the typical engagement duration?
+                  </button>
+                </h2>
+                <div id="faqTwo" class="accordion-collapse collapse" aria-labelledby="faqTwoHeading"
+                  data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    <p>
+                      Most full advisory engagements run for 8–16 weeks, depending on your urgency and how sharply your
+                      brief is defined. We move faster when your city and budget bands are already clear.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faqThreeHeading">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+                    How do the fees work and when are they payable?
+                  </button>
+                </h2>
+                <div id="faqThree" class="accordion-collapse collapse" aria-labelledby="faqThreeHeading"
+                  data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    <p>
+                      The fee is structured in tranches linked to milestones—for example brief sign-off, shortlist
+                      freeze and transaction closure. You will receive a simple one-page fee note before you decide to
+                      proceed.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faqFourHeading">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+                    What should we bring to the first conversation?
+                  </button>
+                </h2>
+                <div id="faqFour" class="accordion-collapse collapse" aria-labelledby="faqFourHeading"
+                  data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    <p>
+                      A rough budget band, a sense of your income stability, any projects or corridors already on your
+                      radar and clarity on who the final decision-makers are. We will guide you through the rest.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="faqFiveHeading">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faqFive" aria-expanded="false" aria-controls="faqFive">
+                    Do you also help with documentation and registration?
+                  </button>
+                </h2>
+                <div id="faqFive" class="accordion-collapse collapse" aria-labelledby="faqFiveHeading"
+                  data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">
+                    <p>
+                      Yes. We coordinate with your chosen legal team and the developer to ensure agreement clauses,
+                      payment schedules and registration timelines are aligned with what was discussed during the
+                      advisory.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div> <!-- /accordion -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (existing model) -->
+  <footer class="main-footer">
+    <div class="container">
+      <section id="footer-contact" class="footer-cta">
+        <div class="container">
+          <p>
+            Ready to see how this advisory would work for your situation? Share a short brief and we will respond
+            with a proposed call slot and what you should prepare for it.
+          </p>
+          <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+            Get in touch <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="footer-top-row">
+        <div class="footer-links">
+          <a href="aboutus.html">About us</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-copy">
+        © 2025 PropIQ. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- DARK MODE SCRIPT + SERVICE SLIDER SCRIPT -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+
+        if (theme === 'dark') {
+          icon.classList.remove('bi-moon');
+          icon.classList.add('bi-sun');
+        } else {
+          icon.classList.remove('bi-sun');
+          icon.classList.add('bi-moon');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      }
+
+      // Simple slider logic for "Related services" section
+      const cards = document.querySelectorAll('.service-scroll-card');
+      const prevBtn = document.getElementById('servicePrev');
+      const nextBtn = document.getElementById('serviceNext');
+      const indexSpan = document.getElementById('serviceIndex');
+      const totalSpan = document.getElementById('serviceTotal');
+
+      if (cards.length && prevBtn && nextBtn && indexSpan && totalSpan) {
+        let currentIndex = 0;
+        const total = cards.length;
+        totalSpan.textContent = total.toString();
+
+        function showCard(index) {
+          cards.forEach((card, i) => {
+            card.classList.toggle('active', i === index);
+          });
+          currentIndex = index;
+          indexSpan.textContent = (index + 1).toString();
+          updateButtons();
+        }
+
+        function updateButtons() {
+          // prev disabled at first card
+          if (currentIndex === 0) {
+            prevBtn.classList.add('disabled');
+            prevBtn.setAttribute('aria-disabled', 'true');
+          } else {
+            prevBtn.classList.remove('disabled');
+            prevBtn.removeAttribute('aria-disabled');
+          }
+
+          // next disabled at last card
+          if (currentIndex === total - 1) {
+            nextBtn.classList.add('disabled');
+            nextBtn.setAttribute('aria-disabled', 'true');
+          } else {
+            nextBtn.classList.remove('disabled');
+            nextBtn.removeAttribute('aria-disabled');
+          }
+        }
+
+        prevBtn.addEventListener('click', function () {
+          if (currentIndex > 0) {
+            showCard(currentIndex - 1);
+          }
+        });
+
+        nextBtn.addEventListener('click', function () {
+          if (currentIndex < total - 1) {
+            showCard(currentIndex + 1);
+          }
+        });
+
+        // init
+        totalSpan.textContent = total.toString();
+        showCard(0);
+      }
+
+    })();
+  </script>
+</body>
+
+</html>

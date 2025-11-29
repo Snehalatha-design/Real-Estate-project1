@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropIQ - Service Detail</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --skyblue: #0ea5e9;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--black);
+      font-size: 15px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 15px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-section {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    .service-hero.animate-section {
+      animation-delay: 0.05s;
+    }
+
+    .service-main-row.animate-section {
+      animation-delay: 0.1s;
+    }
+
+    .service-amenities-block.animate-section {
+      animation-delay: 0.2s;
+    }
+
+    .service-highlight-row.animate-section {
+      animation-delay: 0.3s;
+    }
+
+    .services-list-section.animate-section {
+      animation-delay: 0.2s;
+    }
+
+    .footer-cta.animate-section {
+      animation-delay: 0.15s;
+    }
+
+    .navbar {
+      background-color: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .navbar-brand span {
+      line-height: 1.1;
+      letter-spacing: 0.12em;
+      font-size: 15px;
+    }
+
+    .navbar-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--skyblue);
+      background-color: var(--white);
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .nav-link i {
+      margin-right: 6px;
+    }
+
+    .nav-link:hover {
+      background-color: var(--skyblue);
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .navbar-toggler {
+      border-color: var(--white);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      .navbar-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .navbar-brand span {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        margin: 0 4px;
+        letter-spacing: 0.09em;
+      }
+    }
+
+    .services-list-section .container {
+      max-width: 1140px;
+    }
+
+    .services-list-title {
+      margin-bottom: 24px;
+    }
+
+    .services-list-title h1 span {
+      font-size: 32px;
+      letter-spacing: 0.14em;
+      color: var(--skyblue);
+    }
+
+    .service-line-item {
+      padding: 18px 0;
+      border-top: 1px solid var(--black);
+      transition: background-color 0.3s ease;
+    }
+
+    .service-line-item:last-child {
+      border-bottom: 1px solid var(--black);
+    }
+
+    .service-line-heading h3 {
+      font-size: 19px;
+    }
+
+    .service-line-heading h3 span {
+      font-size: 19px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .service-line-text p span {
+      line-height: 1.7;
+      display: inline-block;
+    }
+
+    .service-line-item:hover .service-line-heading h3 span {
+      color: var(--skyblue);
+    }
+
+    /* ===== HERO SECTION – FIXED FOR RESPONSIVENESS ===== */
+    .service-hero {
+      position: relative;
+      padding: 0;
+      margin: 0;
+      color: var(--white);
+    }
+
+    .service-hero-image {
+      min-height: 70vh;
+      position: relative;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.7)),
+        url("https://www.tribecacare.com/wp-content/uploads/2022/07/Edinburgh-Property-management.jpg");
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      padding-top: clamp(70px, 14vh, 120px);
+      padding-bottom: clamp(60px, 14vh, 110px);
+    }
+
+    .service-hero-inner {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .service-hero-label {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      margin-bottom: 6px;
+      display: inline-block;
+    }
+
+    .service-hero-label span {
+      color: var(--white);
+    }
+
+    .service-hero-title span {
+      font-size: 40px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--white);
+    }
+
+    .service-hero-subtext span {
+      font-size: 15px;
+      color: var(--white);
+    }
+
+    .service-meta-strip {
+      color: var(--black);
+      padding: 16px 15px;
+      border-top: 1px solid var(--black);
+      background-color: var(--white);
+    }
+
+    .service-meta-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-meta-block {
+      border-right: 1px solid var(--black);
+      padding-right: 16px;
+    }
+
+    .service-meta-block:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .service-meta-heading span {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      display: inline-block;
+      margin-bottom: 4px;
+      color: var(--skyblue);
+    }
+
+    .service-meta-content span {
+      display: block;
+    }
+
+    /* DESKTOPS (1920, 1536, 1366, 1280) */
+    @media (min-width: 1200px) {
+      .service-hero-image {
+        min-height: 68vh;
+      }
+    }
+
+    /* TABLETS (768–1199): 768x1024, 820x1180, 800x1280, 1280x800 */
+    @media (max-width: 1199.98px) and (min-width: 768px) {
+      .service-hero-image {
+        min-height: 60vh;
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .service-hero-title span {
+        font-size: 32px;
+      }
+    }
+
+    /* MOBILES (360x800, 390x844, 393x873, 412x915) */
+    @media (max-width: 767.98px) {
+      .service-hero-image {
+        min-height: 420px;
+        padding-top: 70px;
+        padding-bottom: 50px;
+        align-items: flex-end;
+      }
+
+      .service-hero-title span {
+        font-size: 26px;
+        letter-spacing: 0.1em;
+      }
+
+      .service-hero-subtext span {
+        font-size: 14px;
+      }
+
+      .service-meta-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .service-meta-block {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--black);
+        padding-bottom: 10px;
+        margin-bottom: 6px;
+      }
+
+      .service-meta-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .service-hero-image {
+        min-height: 380px;
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+
+      .service-hero-title span {
+        font-size: 24px;
+      }
+    }
+
+    .service-body .container {
+      max-width: 1140px;
+    }
+
+    .service-main-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .service-main-text p {
+      line-height: 1.8;
+    }
+
+    .service-main-heading {
+      margin-bottom: 14px;
+      letter-spacing: 0.12em;
+      color: var(--skyblue);
+    }
+
+    .service-main-heading span {
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .service-main-image-box {
+      border: 1px solid var(--black);
+      padding: 6px;
+      background-color: var(--white);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .service-main-image-box img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-main-image-box:hover img {
+      transform: scale(1.05);
+    }
+
+    .service-main-image-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .service-amenities-block {
+      margin-bottom: 40px;
+    }
+
+    .service-section-title {
+      margin-bottom: 22px;
+    }
+
+    .service-section-title span {
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--skyblue);
+    }
+
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      max-width: 720px;
+    }
+
+    .amenity-card {
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .amenity-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: 1px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .amenity-icon i {
+      font-size: 26px;
+    }
+
+    .amenity-name span {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      display: inline-block;
+    }
+
+    .amenity-card:hover .amenity-icon {
+      background-color: var(--skyblue);
+      color: var(--white);
+      border-color: var(--skyblue);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    .amenity-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .service-highlight-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    .highlight-heading {
+      margin-bottom: 10px;
+      color: var(--skyblue);
+      letter-spacing: 0.14em;
+    }
+
+    .highlight-heading span {
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .highlight-text p {
+      line-height: 1.8;
+    }
+
+    .highlight-note-box {
+      border-left: 2px solid var(--skyblue);
+      padding-left: 16px;
+    }
+
+    .highlight-note-box h5 span {
+      color: var(--skyblue);
+    }
+
+    .highlight-note-box p {
+      line-height: 1.8;
+    }
+
+    .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 0;
+      border: 1px solid var(--skyblue);
+      background-color: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+    }
+
+    .footer-cta-btn i {
+      margin-left: 8px;
+    }
+
+    .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--skyblue);
+    }
+
+    .main-footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--skyblue);
+    }
+
+    .footer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-left: 10%;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social a {
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .footer-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border-color: var(--white);
+      margin: 12px 0 10px;
+    }
+
+    .footer-copy {
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .service-main-row,
+      .service-highlight-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-links {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .service-body,
+    html[data-theme="dark"] .services-list-section {
+      background-color: #050816;
+    }
+
+    html[data-theme="dark"] .service-main-image-box,
+    html[data-theme="dark"] .amenity-icon {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    html[data-theme="dark"] .service-line-item {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-theme="dark"] .service-meta-strip {
+      background-color: #050816;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-theme="dark"] .amenity-icon {
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .service-meta-content {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .footer-cta-btn {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--skyblue);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn:hover {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    @media (max-width: 575.98px) {
+      .navbar-register-btn {
+        padding: 6px 14px;
+        font-size: 14px;
+      }
+    }
+
+    .ls-1 {
+      letter-spacing: 0.03em;
+    }
+    .dropdown-menu-dark .dropdown-item:hover,
+.dropdown-menu-dark .dropdown-item:focus {
+  background-color: var(--skyblue);
+  color: #ffffff;
+}
+
+
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    text-align: center;
+  }
+
+  .navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center; 
+  }
+
+  .navbar-collapse .dropdown-menu {
+    min-width: 200px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+        margin-left: 51%;
+  }
+
+  .navbar-collapse .nav-link,
+  .navbar-collapse .dropdown-item {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.navbar-toggler {
+  border: 1px solid var(--white);
+  padding: .375rem .6rem;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.navbar-register-btn {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-xl">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html">
+      <img src="Images/colored-logo[1].png" alt="Compass Housing Society logo" class="navbar-logo">
+      <span>Compass Housing<br> Society</span>
+    </a>
+
+    <div class="d-flex align-items-center ms-auto order-lg-3">
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+        <i id="themeToggleIcon" class="bi bi-moon"></i>
+      </button>
+
+      <a href="registerscreen.html"
+         class="btn btn-outline-info d-none d-xl-inline-flex align-items-center gap-2 text-white navbar-register-btn"
+         title="Register">
+        <i class="bi bi-person"></i>
+        <span>Register</span>
+      </a>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+      <ul class="navbar-nav mx-auto mt-2 mt-xl-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
+            <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+            <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-info-circle"></i> Services
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html">Services</a></li>
+            <li><a class="dropdown-item" href="services2.html">Services Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-kanban"></i> Blog
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="blog2.html">Blog Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">
+            <i class="bi bi-patch-check-fill text-skyblue"></i> About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html"><i class="bi bi-telephone"></i> Contact</a>
+        </li>
+
+        <!-- Mobile Register: visible only on collapsed/mobile (hide on XL and up) -->
+        <li class="nav-item d-xl-none mt-2">
+          <a href="registerscreen.html"
+             class="btn btn-outline-info d-flex align-items-center gap-2 w-100 text-white"
+             title="Register (mobile)">
+            <i class="bi bi-person"></i>
+            <span>Register</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <section class="service-hero animate-section">
+    <div class="service-hero-image">
+      <div class="service-hero-inner">
+        <p class="service-hero-label">
+          <span>Services</span>
+        </p>
+        <h1 class="service-hero-title">
+          <span>Residential Investment Advisory</span>
+        </h1>
+        <p class="service-hero-subtext">
+          <span>Curated one–to–one guidance to help you choose, evaluate and secure the right residential asset for
+            your long-term plans.</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="service-meta-strip">
+      <div class="service-meta-inner">
+        <div class="service-meta-block">
+          <p class="service-meta-heading">
+            <span>Primary Focus</span>
+          </p>
+          <p class="service-meta-content">
+            <span>Urban apartments, villas and gated communities in fast-growing corridors.</span>
+          </p>
+        </div>
+
+        <div class="service-meta-block">
+          <p class="service-meta-heading">
+            <span>Ideal For</span>
+          </p>
+          <p class="service-meta-content">
+            <span>First-time buyers, upgrade seekers and long-term rental investors.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-body">
+    <div class="container">
+
+      <div class="service-main-row animate-section">
+        <div class="service-main-text">
+          <h3 class="service-main-heading">
+            <span>Service Overview</span>
+          </h3>
+          <p>
+            <span>
+              Residential purchases are often emotional decisions, but the best ones are backed by clear numbers and
+              practical checks. Our Residential Investment Advisory combines project research, location analytics and
+              on-ground experience so you can evaluate every short-listed property with confidence.
+            </span>
+          </p>
+          <p>
+            <span>
+              From understanding carpet area and payment schedules to comparing inventory across builders, we simplify
+              each step into transparent, easy-to-act insights. You stay in control of the decision while our team does
+              the groundwork.
+            </span>
+          </p>
+        </div>
+
+        <div class="service-main-image-box">
+          <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+            alt="Modern residential living room">
+        </div>
+      </div>
+
+      <div class="service-amenities-block animate-section">
+        <h3 class="service-section-title">
+          <span>What You Receive</span>
+        </h3>
+
+        <div class="amenities-grid">
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-geo-alt"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Location Study</span>
+            </p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-bar-chart-line"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Price Benchmarking</span>
+            </p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-building"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Project Shortlisting</span>
+            </p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-clipboard-check"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Site Visit Checklist</span>
+            </p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Document Guidance</span>
+            </p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="amenity-icon">
+              <i class="bi bi-people"></i>
+            </div>
+            <p class="amenity-name">
+              <span>Negotiation Support</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-highlight-row animate-section">
+        <div>
+          <h4 class="highlight-heading">
+            <span>Why This Service Matters</span>
+          </h4>
+          <div class="highlight-text">
+            <p>
+              <span>
+                This is your opportunity to treat a residential purchase like a long-term portfolio decision. Instead
+                of browsing endless listings and relying only on builder promises, you get structured comparisons,
+                side-by-side project scoring and clear visibility on future potential.
+              </span>
+            </p>
+            <p>
+              <span>
+                Our advisors stay brand-neutral and transaction-focused, so the recommendation is aligned with your
+                budget, risk appetite and holding horizon—not with any specific builder.
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="highlight-note-box">
+          <h5>
+            <span>Service Snapshot</span>
+          </h5>
+          <p>
+            <span>
+              • Typical engagement: 4–6 weeks from first briefing to final booking support. <br>
+              • Coverage: Pre-launch, under-construction and ready-to-move-in inventory. <br>
+              • Deliverable: A short, curated list of projects with clear pros, cons and recommended action.
+            </span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="footer-cta animate-section">
+    <div class="container">
+      <p>
+        <span class="ls-1">
+          Ready to begin short-listing the right residential options for you and your family?
+          Share a few details and our advisory team will prepare a focused plan for your next move.
+        </span>
+      </p>
+
+      <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+        <b>Book A Consultation</b> <i class="bi bi-arrow-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <section class="services-list-section animate-section">
+    <div class="container">
+      <div class="services-list-title">
+        <h1>
+          <span>Our Real Estate Service</span>
+        </h1>
+      </div>
+
+      <div class="service-line-item">
+        <div class="service-line-heading">
+          <h3>
+            <span>Property Listings</span>
+          </h3>
+        </div>
+        <div class="service-line-text">
+          <p>
+            <span>
+              Explore our extensive portfolio of carefully curated properties. We provide detailed listings with
+              high-quality photos and comprehensive descriptions to help you find the perfect match for your needs.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="service-line-item">
+        <div class="service-line-heading">
+          <h3>
+            <span>Home Buying Assistance</span>
+          </h3>
+        </div>
+        <div class="service-line-text">
+          <p>
+            <span>
+              Our experienced team of real estate experts is here to guide you through the home-buying process.
+              From finding the right property to negotiating the best deal and navigating the paperwork, we’re with you
+              every step of the way.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="service-line-item">
+        <div class="service-line-heading">
+          <h3>
+            <span>Selling Your Property</span>
+          </h3>
+        </div>
+        <div class="service-line-text">
+          <p>
+            <span>
+              When it’s time to sell your property, trust us to showcase it effectively. We utilize modern marketing
+              strategies, professional photography and targeted advertising to ensure your property gets the attention
+              it deserves.
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="service-line-item">
+        <div class="service-line-heading">
+          <h3>
+            <span>Investment Opportunities</span>
+          </h3>
+        </div>
+        <div class="service-line-text">
+          <p>
+            <span>
+              Explore real estate investment opportunities tailored to your goals. Our experts can help you identify
+              projects with strong fundamentals, healthy demand and excellent potential for long-term returns.
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="container">
+      <section id="footer-contact" class="footer-cta">
+        <div class="container">
+          <p>
+            Thank you for considering PropIQ for your real estate journey. Whether you are
+            buying your first home, upgrading, or building a long-term investment portfolio,
+            our advisors are ready to assist you.
+          </p>
+          <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+            Get in touch <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="footer-top-row">
+        <div class="footer-links">
+          <a href="aboutus.html">About us</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-copy">
+        © 2023 PropIQ. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+
+        if (theme === 'dark') {
+          icon.classList.remove('bi-moon');
+          icon.classList.add('bi-sun');
+        } else {
+          icon.classList.remove('bi-sun');
+          icon.classList.add('bi-moon');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

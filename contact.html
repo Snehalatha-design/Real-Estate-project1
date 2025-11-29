@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropIQ - Contact Us</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --skyblue: #0ea5e9;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      color: var(--black);
+      font-size: 15px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 570px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+    }
+
+    p,
+    span,
+    li {
+      font-size: 15px;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in-up {
+      opacity: 0;
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    .navbar {
+      background-color: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .navbar-brand span {
+      line-height: 1.1;
+      letter-spacing: 0.12em;
+      font-size: 15px;
+    }
+
+    .navbar-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--skyblue);
+      background-color: var(--white);
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .nav-link i {
+      margin-right: 6px;
+    }
+
+    .nav-link:hover {
+      background-color: var(--skyblue);
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .navbar-toggler {
+      border-color: var(--white);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      .navbar-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .navbar-brand span {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        margin: 0 4px;
+        letter-spacing: 0.09em;
+      }
+    }
+
+    .contact-hero {
+      position: relative;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-hero-bg {
+      position: relative;
+      width: 100%;
+      min-height: 70vh;
+      padding-top: clamp(70px, 14vh, 120px);
+      padding-bottom: clamp(60px, 14vh, 110px);
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.7),
+          rgba(0, 0, 0, 0.7)),
+        url("https://media.istockphoto.com/id/1409298953/photo/real-estate-agents-shake-hands-after-the-signing-of-the-contract-agreement-is-complete.jpg?s=612x612&w=0&k=20&c=SFybbpGMB0wIoI0tJotFqptzAYK_mICVITNdQIXqnyc=");
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+    }
+
+    .contact-hero-bg::after {
+      content: "CONTACT US";
+      position: absolute;
+      right: 8%;
+      top: 30%;
+      font-size: 40px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.18);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .hero-text-wrapper {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding-inline: 15px;
+    }
+
+    .hero-title span {
+      display: block;
+      font-size: 36px;
+      line-height: 1.15;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub span {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 620px;
+      display: inline-block;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .ls-1 {
+      letter-spacing: 0.03em;
+    }
+
+    @media (min-width: 1200px) {
+      .contact-hero-bg {
+        min-height: 68vh;
+      }
+    }
+
+    @media (max-width: 1199.98px) and (min-width: 768px) {
+      .contact-hero-bg {
+        min-height: 65vh;
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .hero-title span {
+        font-size: 30px;
+      }
+
+      .hero-sub span {
+        font-size: 15px;
+        max-width: 560px;
+      }
+
+      .contact-hero-bg::after {
+        font-size: 32px;
+        top: 18%;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .contact-hero-bg {
+        min-height: 420px;
+        padding-top: 70px;
+        padding-bottom: 50px;
+        align-items: flex-end;
+      }
+
+      .hero-text-wrapper {
+        padding-inline: 18px;
+      }
+
+      .hero-title span {
+        font-size: 24px;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-sub span {
+        max-width: 100%;
+        font-size: 14px;
+      }
+
+      .contact-hero-bg::after {
+        font-size: 24px;
+        right: 5%;
+        top: 12%;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .contact-hero-bg {
+        min-height: 380px;
+        padding-top: 60px;
+        padding-bottom: 40px;
+      }
+    }
+
+    .contact-card-wrapper {
+      position: relative;
+      margin-top: 0;
+      margin-bottom: 40px;
+    }
+
+    .contact-card-wrapper .container {
+      max-width: 1140px;
+    }
+
+    .contact-card {
+      background-color: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+    }
+
+    .contact-info-panel {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 32px 26px;
+      position: relative;
+      height: auto;
+      padding-top: 10%;
+    }
+
+    .contact-info-panel h3 span {
+      color: var(--skyblue);
+      letter-spacing: 0.14em;
+    }
+
+    .contact-info-panel p span {
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.7;
+    }
+
+    .contact-info-list {
+      margin-top: 20px;
+      margin-bottom: 30px;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contact-info-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+    }
+
+    .contact-info-text span {
+      display: block;
+    }
+
+    .contact-location span:first-child {
+      font-weight: 700;
+    }
+
+    .contact-info-panel::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent 60%);
+      right: -40px;
+      bottom: -40px;
+    }
+
+    .contact-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .contact-social a {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--skyblue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .contact-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+    }
+
+    .contact-form-panel {
+      padding: 32px 30px;
+    }
+
+    .contact-form-heading span {
+      font-size: 22px;
+      letter-spacing: 0.14em;
+      color: var(--skyblue);
+    }
+
+    .contact-form-sub span {
+      display: inline-block;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+
+    .form-label span {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 13px;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 0;
+      border: 1px solid var(--black);
+      font-size: 15px;
+      padding: 10px 12px;
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--skyblue);
+      box-shadow: 0 0 0 0.12rem rgba(14, 165, 233, 0.35);
+      transform: translateY(-1px);
+    }
+
+    textarea.form-control {
+      height: auto;
+      border-radius: 18px;
+      padding-top: 10px;
+      padding-bottom: 10px;
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .subject-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .subject-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      font-size: 13px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .subject-pill input {
+      display: none;
+    }
+
+    .subject-pill span {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .subject-pill.active,
+    .subject-pill:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      border-color: var(--skyblue);
+      transform: translateY(-1px);
+    }
+
+    .send-btn {
+      min-width: 180px;
+      border-radius: 999px;
+      border: 1px solid var(--skyblue);
+      background-color: var(--skyblue);
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 14px;
+      padding: 10px 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .send-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .send-btn i {
+      font-size: 16px;
+    }
+
+    .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 0;
+      border: 1px solid var(--skyblue);
+      background-color: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+    }
+
+    .footer-cta-btn i {
+      margin-left: 8px;
+    }
+
+    .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--skyblue);
+    }
+
+    .main-footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--skyblue);
+    }
+
+    .footer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-left: 10%;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social a {
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .footer-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border-color: var(--white);
+      margin: 12px 0 10px;
+    }
+
+    .footer-copy {
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .contact-info-panel {
+        min-height: 220px;
+        padding-top: 40px;
+      }
+
+      .contact-card {
+        border-radius: 14px;
+      }
+
+      .footer-links {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .contact-info-panel {
+        padding: 26px 22px;
+      }
+
+      .contact-form-panel {
+        padding: 26px 22px 30px;
+      }
+
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .contact-card-wrapper {
+        margin-top: 10px;
+      }
+
+      .map-embed-wrapper iframe {
+        height: 280px;
+      }
+    }
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    html[data-theme="dark"] body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .service-body,
+    html[data-theme="dark"] .services-list-section {
+      background-color: #050816;
+    }
+
+    html[data-theme="dark"] .service-main-image-box,
+    html[data-theme="dark"] .amenity-icon {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    html[data-theme="dark"] .service-line-item {
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-theme="dark"] .service-meta-strip {
+      background-color: #050816;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-theme="dark"] .amenity-icon {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .footer-cta-btn {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--skyblue);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn:hover {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    html[data-theme="dark"] .contact-form-panel {
+      background-color: #000000;
+      color: #ffffff;
+      border:0.5px solid #ffffff;
+    }
+  
+
+    .navbar-register-btn {
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 575.98px) {
+      .navbar-register-btn {
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+
+      .navbar-register-btn span {
+        display: none;
+      }
+
+      .navbar-register-btn i {
+        margin-right: 0;
+      }
+    }
+
+    .contact-map-section {
+      padding-top: 10px;
+      padding-bottom: 50px;
+    }
+
+    .contact-map-section h3 {
+      letter-spacing: 0.16em;
+    }
+
+    .contact-map-section p {
+      max-width: 640px;
+      line-height: 1.7;
+    }
+
+    .map-embed-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .map-embed-wrapper iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+    }
+
+    html[data-theme="dark"] .map-embed-wrapper {
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    .invalid-feedback {
+      display: block;
+      font-size: 13px;
+    }
+    .dropdown-menu-dark .dropdown-item:hover,
+.dropdown-menu-dark .dropdown-item:focus {
+  background-color: var(--skyblue);
+  color: #ffffff;
+}
+
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    text-align: center;
+  }
+
+  .navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center; 
+  }
+
+  .navbar-collapse .dropdown-menu {
+    min-width: 200px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+        margin-left: 51%;
+  }
+
+  .navbar-collapse .nav-link,
+  .navbar-collapse .dropdown-item {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.navbar-toggler {
+  border: 1px solid var(--white);
+  padding: .375rem .6rem;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.navbar-register-btn {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-xl">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html">
+      <img src="Images/colored-logo[1].png" alt="Compass Housing Society logo" class="navbar-logo">
+      <span>Compass Housing<br> Society</span>
+    </a>
+
+    <div class="d-flex align-items-center ms-auto order-lg-3">
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+        <i id="themeToggleIcon" class="bi bi-moon"></i>
+      </button>
+
+      <a href="registerscreen.html"
+         class="btn btn-outline-info d-none d-xl-inline-flex align-items-center gap-2 text-white navbar-register-btn"
+         title="Register">
+        <i class="bi bi-person"></i>
+        <span>Register</span>
+      </a>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+      <ul class="navbar-nav mx-auto mt-2 mt-xl-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
+            <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+            <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-info-circle"></i> Services
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html">Services</a></li>
+            <li><a class="dropdown-item" href="services2.html">Services Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-kanban"></i> Blog
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="blog2.html">Blog Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">
+            <i class="bi bi-patch-check-fill text-skyblue"></i> About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html"><i class="bi bi-telephone"></i> Contact</a>
+        </li>
+
+        <li class="nav-item d-xl-none mt-2">
+          <a href="registerscreen.html"
+             class="btn btn-outline-info d-flex align-items-center gap-2 w-100 text-white"
+             title="Register (mobile)">
+            <i class="bi bi-person"></i>
+            <span>Register</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <section class="contact-hero">
+    <div class="contact-hero-bg">
+      <div class="hero-text-wrapper fade-in-up" style="animation-delay:0.05s;">
+        <h2 class="hero-title">
+          <span>Talk to our property team</span>
+        </h2>
+        <p class="hero-sub">
+          <span class="ls-1">
+            Share your buying, selling or investment plans and we’ll respond with
+            a focused, city-specific roadmap for your next move.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-card-wrapper">
+    <div class="container">
+      <div class="contact-card fade-in-up" style="animation-delay:0.15s;">
+        <div class="row g-0">
+          <div class="col-lg-4 contact-info-panel">
+            <h3>
+              <span>Contact Information</span>
+            </h3>
+            <p>
+              <span>Say something to start a live conversation with our real-estate advisors.</span>
+            </p>
+
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="bi bi-telephone"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span>+91 0124 3456 789</span>
+                  <span>Mon – Sat, 9:30 AM to 7:00 PM</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <i class="bi bi-envelope"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span>advisory@propiq.com</span>
+                  <span>Share your requirement brief, location and budget range.</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item contact-location">
+                <div class="contact-info-icon">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="contact-info-text">
+                  <span>Compass Housing Society</span>
+                  <span>122 Downtown Street, Business District</span>
+                  <span>Bengaluru, 560001, India</span>
+                </div>
+              </div>
+            </div>
+
+            <p>
+              <span>Follow our market insights and project highlights:</span>
+            </p>
+            <div class="contact-social">
+              <a href="#"><i class="bi bi-facebook"></i></a>
+              <a href="#"><i class="bi bi-instagram"></i></a>
+              <a href="#"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+
+          <div class="col-lg-8 contact-form-panel">
+            <div class="mb-3">
+              <h3 class="contact-form-heading">
+                <span>Share your property plans</span>
+              </h3>
+              <p class="contact-form-sub">
+                <span>
+                  Tell us what type of residential or commercial asset you are exploring and
+                  which locality you prefer. Our team will respond with options that match.
+                </span>
+              </p>
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span>First Name</span>
+                  </label>
+                  <input type="text" class="form-control" id="firstName" placeholder="Enter your first name"
+                    pattern="[A-Za-z]+" oninput="this.value=this.value.replace(/[^A-Za-z]/g,'')" required>
+                  <div class="invalid-feedback" id="firstNameError"></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span>Last Name</span>
+                  </label>
+                  <input type="text" class="form-control" id="lastName" placeholder="Enter your last name"
+                    pattern="[A-Za-z]+" oninput="this.value=this.value.replace(/[^A-Za-z]/g,'')" required>
+                  <div class="invalid-feedback" id="lastNameError"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span>Email</span>
+                  </label>
+                  <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                  <div class="invalid-feedback" id="emailError"></div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">
+                    <span>Phone Number</span>
+                  </label>
+                  <input type="tel" class="form-control" id="phone" placeholder="+91 98765 43210" inputmode="numeric"
+                    pattern="[0-9]+" oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
+                  <div class="invalid-feedback" id="phoneError"></div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">
+                    <span>Select Subject</span>
+                  </label>
+                  <div class="subject-options">
+                    <label class="subject-pill active">
+                      <input type="radio" name="subject" id="subjectNewHome" value="New Home Inquiry" checked>
+                      <span>New Home Inquiry</span>
+                    </label>
+                    <label class="subject-pill">
+                      <input type="radio" name="subject" id="subjectSell" value="Sell My Property">
+                      <span>Sell My Property</span>
+                    </label>
+                    <label class="subject-pill">
+                      <input type="radio" name="subject" id="subjectInvest" value="Investment Advisory">
+                      <span>Investment Advisory</span>
+                    </label>
+                    <label class="subject-pill">
+                      <input type="radio" name="subject" id="subjectGeneral" value="General Query">
+                      <span>General Query</span>
+                    </label>
+                  </div>
+                  <div class="invalid-feedback" id="subjectError"></div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">
+                    <span>Message</span>
+                  </label>
+                  <textarea class="form-control" id="message" rows="4"
+                    placeholder="Share details like city, preferred budget range and timeline." required></textarea>
+                  <div class="invalid-feedback" id="messageError"></div>
+                </div>
+
+                <div class="col-12 d-flex justify-content-end pt-2">
+                  <button type="submit" class="btn send-btn">
+                    <span>Send Message</span>
+                    <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-map-section fade-in-up" style="animation-delay:0.22s;">
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-12">
+          <h3 style="color: var(--skyblue);">FIND US ON THE MAP</h3>
+          <p>
+            Visit our office at <strong>Compass Housing Society, 122 Downtown Street, Business District,
+              Bengaluru, 560001</strong>. Use the map below to get directions and plan your visit.
+          </p>
+        </div>
+        <div class="col-12">
+          <div class="map-embed-wrapper">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.111853380866!2d77.594562!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670f4aa8b2d%3A0x53b8b6a0c97c7c1d!2sBengaluru%20Central%20Business%20District!5e0!3m2!1sen!2sin!4v1700000000000"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="main-footer">
+    <div class="container">
+      <section id="footer-contact" class="footer-cta fade-in-up" style="animation-delay:0.25s;">
+        <div class="container">
+          <p>
+            Thank you for considering PropIQ for your real-estate journey. Whether you are
+            buying your first home, upgrading, or building a long-term investment portfolio,
+            our advisors are ready to assist you.
+          </p>
+          <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+            Get in touch <i class="bi bi-arrow-right"></i>
+          </button>
+
+        </div>
+      </section>
+
+      <div class="footer-top-row">
+        <div class="footer-links">
+          <a href="aboutus.html">About us</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-copy">
+        © 2023 PropIQ. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('contactForm');
+      if (!form) return;
+
+      const firstName = document.getElementById('firstName');
+      const lastName = document.getElementById('lastName');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const message = document.getElementById('message');
+      const subjectRadios = document.querySelectorAll('input[name="subject"]');
+      const subjectPills = document.querySelectorAll('.subject-pill');
+
+      function clearErrors() {
+        const ids = ['firstName', 'lastName', 'email', 'phone', 'message', 'subject'];
+        ids.forEach(id => {
+          const input = document.getElementById(id);
+          if (input) {
+            input.classList.remove('is-invalid', 'is-valid');
+          }
+          const err = document.getElementById(id + 'Error');
+          if (err) err.textContent = '';
+        });
+      }
+
+      function setError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.getElementById(id + 'Error');
+        if (msg) {
+          if (input) input.classList.add('is-invalid');
+          if (err) err.textContent = msg;
+          return false;
+        } else {
+          if (input) {
+            input.classList.remove('is-invalid');
+            input.classList.add('is-valid');
+          }
+          if (err) err.textContent = '';
+          return true;
+        }
+      }
+
+      subjectPills.forEach(pill => {
+        const input = pill.querySelector('input[type="radio"]');
+        if (!input) return;
+        pill.addEventListener('click', function () {
+          subjectPills.forEach(p => p.classList.remove('active'));
+          pill.classList.add('active');
+          input.checked = true;
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearErrors();
+
+        let isValid = true;
+
+        const firstVal = (firstName.value || '').trim();
+        if (!firstVal) {
+          isValid = false; setError('firstName', 'Please enter your first name.');
+        } else if (!/^[A-Za-z]{2,60}$/.test(firstVal)) {
+          isValid = false; setError('firstName', 'First name should be letters only (no spaces, min 2 characters).');
+        } else { setError('firstName', ''); }
+
+        const lastVal = (lastName.value || '').trim();
+        if (!lastVal) {
+          isValid = false; setError('lastName', 'Please enter your last name.');
+        } else if (!/^[A-Za-z]{2,60}$/.test(lastVal)) {
+          isValid = false; setError('lastName', 'Last name should be letters only (no spaces, min 2 characters).');
+        } else { setError('lastName', ''); }
+
+        const emailVal = (email.value || '').trim();
+        if (!emailVal) {
+          isValid = false; setError('email', 'Please enter your email address.');
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          isValid = false; setError('email', 'Please enter a valid email address.');
+        } else { setError('email', ''); }
+
+        const phoneVal = (phone.value || '').trim();
+        if (!phoneVal) {
+          isValid = false; setError('phone', 'Please enter your phone number.');
+        } else if (!/^[0-9]{10}$/.test(phoneVal)) {
+          isValid = false; setError('phone', 'Phone number must be 10 digits.');
+        } else { setError('phone', ''); }
+
+        let selectedSubject = '';
+        subjectRadios.forEach(r => { if (r.checked) selectedSubject = r.value; });
+        if (!selectedSubject) {
+          isValid = false;
+          const subjectErr = document.getElementById('subjectError');
+          if (subjectErr) subjectErr.textContent = 'Please select a subject.';
+        } else {
+          const subjectErr = document.getElementById('subjectError');
+          if (subjectErr) subjectErr.textContent = '';
+        }
+
+        const msgVal = (message.value || '').trim();
+        if (!msgVal) {
+          isValid = false; setError('message', 'Please enter your message.');
+        } else if (msgVal.length < 10) {
+          isValid = false; setError('message', 'Message should be at least 10 characters.');
+        } else { setError('message', ''); }
+
+        if (!isValid) {
+          const firstInvalid = form.querySelector('.is-invalid');
+          if (firstInvalid && typeof firstInvalid.focus === 'function') {
+            firstInvalid.focus();
+          }
+          return;
+        }
+
+        alert('Your message has been sent successfully. Our team will get back to you shortly.');
+        form.reset();
+        clearErrors();
+
+        subjectPills.forEach(p => p.classList.remove('active'));
+        const firstPill = subjectPills[0];
+        const firstRadio = document.getElementById('subjectNewHome');
+        if (firstPill && firstRadio) {
+          firstPill.classList.add('active');
+          firstRadio.checked = true;
+        }
+      });
+    });
+  </script>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+
+        if (theme === 'dark') {
+          icon.classList.remove('bi-moon');
+          icon.classList.add('bi-sun');
+        } else {
+          icon.classList.remove('bi-sun');
+          icon.classList.add('bi-moon');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

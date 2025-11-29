@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropIQ - Register</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --skyblue: #0ea5e9;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 600px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+    }
+
+    p,
+    span,
+    li,
+    a,
+    button {
+      font-size: 15px;
+    }
+
+    section {
+      padding: 40px 0;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.7s ease-out forwards;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .navbar {
+      background-color: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .navbar-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--skyblue);
+      background-color: transparent;
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    .nav-link i {
+      margin-right: 6px;
+    }
+
+    .navbar-toggler {
+      border-color: var(--white);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    .navbar-register-btn {
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 575.98px) {
+      .navbar-register-btn {
+        padding: 6px 10px;
+      }
+
+      .navbar-register-btn span {
+        display: none;
+      }
+
+      .navbar-register-btn i {
+        margin-right: 0;
+      }
+
+      .navbar-brand span {
+        font-size: 12px;
+      }
+    }
+
+    .page-wrapper {
+      flex: 1 0 auto;
+    }
+
+    .register-section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .register-wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      padding: 30px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .register-header span {
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--skyblue);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .register-header p {
+      margin-bottom: 0;
+      max-width: 480px;
+      color: rgba(0, 0, 0, 0.85);
+    }
+
+    .register-form-label {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .form-control {
+      border-radius: 0;
+      border: 1px solid var(--black);
+      font-size: 15px;
+      padding: 10px 12px;
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .form-control:focus {
+      border-color: var(--skyblue);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+    }
+
+    .register-submit-btn {
+      border-radius: 0;
+      padding: 10px 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      background-color: var(--skyblue);
+      color: var(--white);
+      border: 1px solid var(--skyblue);
+      font-size: 15px;
+    }
+
+    .register-submit-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+    }
+
+    .register-note {
+      margin-top: 16px;
+    }
+
+    .register-note span {
+      color: var(--black);
+    }
+
+    .register-note a {
+      color: var(--skyblue);
+      text-decoration: none;
+    }
+
+    .register-note a:hover {
+      text-decoration: underline;
+    }
+
+    .register-side-box {
+      border-left: 1px solid rgba(0, 0, 0, 0.1);
+      padding-left: 24px;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 991.98px) {
+      .register-side-box {
+        border-left: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        padding-left: 0;
+        padding-top: 24px;
+        margin-top: 24px;
+      }
+    }
+
+    .register-side-box h4 {
+      margin-bottom: 10px;
+    }
+
+    .register-side-box p {
+      margin-bottom: 10px;
+    }
+
+    .register-list {
+      padding-left: 16px;
+      margin-bottom: 0;
+    }
+
+    .register-list li {
+      margin-bottom: 4px;
+    }
+
+   .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 0;
+      border: 1px solid var(--skyblue);
+      background-color: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+    }
+
+    .footer-cta-btn i {
+      margin-left: 8px;
+    }
+
+    .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--skyblue);
+    }
+
+    .main-footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--skyblue);
+    }
+
+    .footer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-left: 10%;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social a {
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .footer-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border-color: var(--white);
+      margin: 12px 0 10px;
+    }
+
+    .footer-copy {
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (max-width: 991.98px) {
+      .service-main-row,
+      .service-highlight-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .footer-links {
+        margin-left: 0;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .amenities-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+    html[data-theme="dark"] body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .navbar {
+      background-color: #000000;
+    }
+
+    html[data-theme="dark"] .register-wrapper {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    }
+
+    html[data-theme="dark"] .register-header p,
+    html[data-theme="dark"] .register-side-box p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    html[data-theme="dark"] .form-control {
+      /* background-color: #000000; */
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    html[data-theme="dark"] .form-control:focus {
+      border-color: var(--skyblue);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.5);
+    }
+
+    html[data-theme="dark"] .register-note span {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .footer-cta-btn {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--skyblue);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn:hover {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    html[data-theme="dark"] .footer-copy {
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] body::before {
+      opacity: 0.04;
+    }
+
+    @media (max-width: 991.98px) {
+      .footer-links {
+        margin-left: 0;
+      }
+    }
+
+    .dropdown-menu-dark .dropdown-item:hover,
+    .dropdown-menu-dark .dropdown-item:focus {
+      background-color: var(--skyblue);
+      color: #ffffff;
+    }
+
+    @media (max-width: 1199.98px) {
+      .navbar-collapse {
+        text-align: center;
+      }
+
+      .navbar-collapse .navbar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .navbar-collapse .dropdown-menu {
+        min-width: 200px;
+        width: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        text-align: center;
+        margin-left: 51%;
+      }
+
+      .navbar-collapse .nav-link,
+      .navbar-collapse .dropdown-item {
+        padding: 10px 18px;
+        font-size: 15px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .navbar-collapse .navbar-nav {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .navbar-toggler {
+      border: 1px solid var(--white);
+      padding: .375rem .6rem;
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    .navbar-register-btn {
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-xl">
+    <div class="container">
+      <a class="navbar-brand text-white" href="index.html">
+        <img src="Images/colored-logo[1].png" alt="Compass Housing Society logo" class="navbar-logo">
+        <span>Compass Housing<br> Society</span>
+      </a>
+
+      <div class="d-flex align-items-center ms-auto order-lg-3">
+        <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+          <i id="themeToggleIcon" class="bi bi-moon"></i>
+        </button>
+
+        <a href="registerscreen.html"
+          class="btn btn-outline-info d-none d-xl-inline-flex align-items-center gap-2 text-white navbar-register-btn"
+          title="Register">
+          <i class="bi bi-person"></i>
+          <span>Register</span>
+        </a>
+
+        <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+          aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+        <ul class="navbar-nav mx-auto mt-2 mt-xl-0">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-house-door"></i> Home
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
+              <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+              <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-info-circle"></i> Services
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+              <li><a class="dropdown-item" href="services.html">Services</a></li>
+              <li><a class="dropdown-item" href="services2.html">Services Details</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">
+              <i class="bi bi-kanban"></i> Blog
+            </a>
+            <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+              <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+              <li><a class="dropdown-item" href="blog2.html">Blog Details</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="aboutus.html">
+              <i class="bi bi-patch-check-fill text-skyblue"></i> About Us
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="contact.html"><i class="bi bi-telephone"></i> Contact</a>
+          </li>
+
+          <!-- Mobile Register: visible only on collapsed/mobile (hide on XL and up) -->
+          <li class="nav-item d-xl-none mt-2">
+            <a href="registerscreen.html" class="btn btn-outline-info d-flex align-items-center gap-2 w-100 text-white"
+              title="Register (mobile)">
+              <i class="bi bi-person"></i>
+              <span>Register</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <main class="page-wrapper">
+    <section class="register-section">
+      <div class="container">
+        <div class="register-wrapper">
+          <div class="row gy-4">
+            <div class="col-lg-7">
+              <div class="register-header mb-3">
+
+                <h2 style="color: var(--skyblue);">Create your account</h2>
+                <span style="color: black;"><b>PropIQ Registration</b></span>
+                <p>
+                  Set up your PropIQ account to track shortlisted projects, book site visits,
+                  and receive tailored real estate insights.
+                </p>
+              </div>
+
+              <form id="registerForm" novalidate>
+                <div class="mb-3">
+                  <label class="register-form-label" for="fullName">Full name</label>
+                  <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required
+                    pattern="[A-Za-z]{3,60}" title="Please enter letters only (3–60 characters, no spaces)."
+                    oninput="this.value = this.value.replace(/[^a-zA-Z]/g,'');">
+                  <div class="invalid-feedback" id="fullNameError"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="register-form-label" for="email">Email address</label>
+                  <input type="email" id="email" class="form-control" placeholder="name@example.com" required
+                    title="Please enter a valid email address.">
+                  <div class="invalid-feedback" id="emailError"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="register-form-label" for="phone">Phone number</label>
+                  <input type="tel" id="phone" class="form-control" placeholder="Enter your contact number" required
+                    inputmode="numeric" pattern="[0-9]{10}" title="Please enter a 10-digit phone number (numbers only)."
+                    oninput="this.value = this.value.replace(/[^0-9]/g,'');">
+                  <div class="invalid-feedback" id="phoneError"></div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="register-form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Create a password" required
+                      minlength="6" title="Password should be at least 6 characters.">
+                    <div class="invalid-feedback" id="passwordError"></div>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="register-form-label" for="confirmPassword">Confirm password</label>
+                    <input type="password" id="confirmPassword" class="form-control"
+                      placeholder="Re-enter your password" required minlength="6">
+                    <div class="invalid-feedback" id="confirmPasswordError"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="register-form-label" for="interest">Primary interest</label>
+                  <select id="interest" class="form-control">
+                    <option value="">Select an option</option>
+                    <option value="buying">Buying a home</option>
+                    <option value="investing">Investing in property</option>
+                    <option value="selling">Selling a property</option>
+                    <option value="renting">Renting / Leasing</option>
+                  </select>
+                  <div class="invalid-feedback" id="interestError"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="register-form-label" for="city">Preferred city / locality</label>
+                  <input type="text" id="city" class="form-control" placeholder="e.g., Central Business District"
+                    pattern="[A-Za-z\s]{2,60}" title="Please enter letters and spaces only (2–60 characters)."
+                    oninput="this.value = this.value.replace(/[^a-zA-Z\s]/g,'');">
+                  <div class="invalid-feedback" id="cityError"></div>
+                </div>
+
+                <button type="submit" class="btn register-submit-btn mt-2">
+                  Register now
+                </button>
+
+                <div class="register-note">
+                  <p>
+                    <span>Already registered?</span>
+                    <span> You can</span>
+                    <a href="errorpage.html">click here to log in</a>
+                    <span> and continue your journey.</span>
+                  </p>
+                </div>
+              </form>
+            </div>
+
+            <div class="col-lg-5">
+              <div class="register-side-box">
+                <h4>Why create a PropIQ account?</h4>
+                <p>
+                  Stay ahead of the market with curated insights and project alerts
+                  built around your budget and preferences.
+                </p>
+                <ul class="register-list">
+                  <li>Save and compare shortlisted projects.</li>
+                  <li>Book site visits with one click.</li>
+                  <li>Receive micro-market trend updates.</li>
+                  <li>Track your real estate decisions in one place.</li>
+                </ul>
+                <p class="mt-3">
+                  <span>We use your information only to support your housing and investment journey.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <footer class="main-footer">
+    <div class="container">
+      <section id="footer-contact" class="footer-cta">
+        <div class="container">
+           <p>
+            Thank you for considering PropIQ for your real estate journey. Whether you are
+            buying your first home, upgrading, or building a long-term investment portfolio,
+            our advisors are ready to assist you.
+          </p>
+          <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+            Get in touch <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="footer-top-row">
+        <div class="footer-links">
+          <a href="aboutus.html">About us</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-copy">
+        © 2023 PropIQ. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+
+        if (theme === 'dark') {
+          icon.classList.remove('bi-moon');
+          icon.classList.add('bi-sun');
+        } else {
+          icon.classList.remove('bi-sun');
+          icon.classList.add('bi-moon');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      }
+    })();
+
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      const fullName = document.getElementById('fullName');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const password = document.getElementById('password');
+      const confirmPwd = document.getElementById('confirmPassword');
+      const interest = document.getElementById('interest');
+      const city = document.getElementById('city');
+
+      const fields = ['fullName', 'email', 'phone', 'password', 'confirmPassword', 'interest', 'city'];
+
+      fields.forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('is-invalid', 'is-valid');
+        }
+        const fb = document.getElementById(id + 'Error');
+        if (fb) {
+          fb.textContent = '';
+        }
+      });
+
+      function setError(id, message) {
+        const input = document.getElementById(id);
+        const feedback = document.getElementById(id + 'Error');
+        if (message) {
+          isValid = false;
+          if (input) {
+            input.classList.add('is-invalid');
+          }
+          if (feedback) {
+            feedback.textContent = message;
+          }
+        } else {
+          if (input) {
+            input.classList.add('is-valid');
+          }
+        }
+      }
+
+      const nameVal = (fullName.value || '').trim();
+      if (!nameVal) {
+        setError('fullName', 'Please enter your full name.');
+      } else if (!/^[A-Za-z]{3,60}$/.test(nameVal)) {
+        setError('fullName', 'Name should be 3–60 letters only (no spaces).');
+      } else {
+        setError('fullName', '');
+      }
+
+      const emailVal = (email.value || '').trim();
+      if (!emailVal) {
+        setError('email', 'Please enter your email address.');
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        setError('email', 'Please enter a valid email address.');
+      } else {
+        setError('email', '');
+      }
+
+      const phoneVal = (phone.value || '').trim();
+      if (!phoneVal) {
+        setError('phone', 'Please enter your phone number.');
+      } else if (!/^[0-9]{10}$/.test(phoneVal)) {
+        setError('phone', 'Phone number must be exactly 10 digits.');
+      } else {
+        setError('phone', '');
+      }
+
+      const pwdVal = password.value || '';
+      if (!pwdVal) {
+        setError('password', 'Please create a password.');
+      } else if (pwdVal.length < 6) {
+        setError('password', 'Password should be at least 6 characters.');
+      } else {
+        setError('password', '');
+      }
+
+      const confirmVal = confirmPwd.value || '';
+      if (!confirmVal) {
+        setError('confirmPassword', 'Please confirm your password.');
+      } else if (pwdVal && confirmVal && pwdVal !== confirmVal) {
+        setError('confirmPassword', 'Passwords do not match. Please re-check.');
+        alert('Passwords do not match. Please re-check.');
+      } else {
+        setError('confirmPassword', '');
+      }
+
+      if (!interest.value) {
+        setError('interest', 'Please select your primary interest.');
+      } else {
+        setError('interest', '');
+      }
+
+      const cityVal = (city.value || '').trim();
+      if (!cityVal) {
+        setError('city', 'Please enter your preferred city / locality.');
+      } else if (!/^[A-Za-z\s]{2,60}$/.test(cityVal)) {
+        setError('city', 'City / locality should be letters and spaces only (no special characters).');
+      } else {
+        setError('city', '');
+      }
+
+      if (!isValid) {
+        const firstInvalid = document.querySelector('.is-invalid');
+        if (firstInvalid && typeof firstInvalid.focus === 'function') {
+          firstInvalid.focus();
+        }
+        return;
+      }
+
+      e.target.submit();
+    });
+  </script>
+</body>
+
+</html>

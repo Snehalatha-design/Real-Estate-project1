@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PropIQ - Blog</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --skyblue: #0ea5e9;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, serif;
+      background-color: var(--white);
+      color: var(--black);
+      font-size: 15px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    /* transparent logo + wordmark */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      background-image: url("Images/transparent-logo-1.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 520px auto;
+      opacity: 0.06;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      text-align: center;
+      font-size: 180px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.03);
+      pointer-events: none;
+      z-index: -1;
+      white-space: nowrap;
+    }
+
+    /* Typography */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: Georgia, serif;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    h2 {
+      font-size: 32px;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    h4,
+    h5,
+    h6 {
+      font-size: 19px;
+    }
+
+    p,
+    span,
+    li,
+    a,
+    button {
+      font-size: 15px;
+      font-family: Georgia, serif;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    /* single smooth animation */
+    .page-fade-in {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.9s ease-out forwards;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* NAVBAR – copied from contact page (close look) */
+
+   .navbar {
+      background-color: var(--black);
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .navbar-brand span {
+      line-height: 1.1;
+      letter-spacing: 0.12em;
+      font-size: 15px;
+    }
+
+    .navbar-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--skyblue);
+      background-color: var(--white);
+    }
+
+    .nav-link {
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 6px 8px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .nav-link i {
+      margin-right: 6px;
+    }
+
+    .nav-link:hover {
+      background-color: var(--skyblue);
+      color: var(--white) !important;
+      transform: translateY(-1px);
+    }
+
+    .navbar-toggler {
+      border-color: var(--white);
+    }
+
+    .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    @media (min-width: 1200px) and (max-width: 1399.98px) {
+      .navbar-logo {
+        width: 46px;
+        height: 46px;
+      }
+
+      .navbar-brand span {
+        font-size: 13px;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-link {
+        font-size: 13px;
+        margin: 0 4px;
+        letter-spacing: 0.09em;
+      }
+    }
+    /* theme toggle */
+
+    .theme-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--white);
+      margin-left: 12px;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+    }
+
+    .theme-toggle-btn:focus {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* SECTION TAG */
+
+    .section-tag {
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      /* color: var(--skyblue); */
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+   
+
+    .blog-hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .blog-hero-inner p {
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+
+    .blog-search-wrap {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .blog-search-box {
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      padding: 6px 14px;
+      max-width: 520px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--white);
+    }
+
+    .blog-search-box i {
+      font-size: 16px;
+      opacity: 0.8;
+    }
+
+    .blog-search-input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .blog-search-input::placeholder {
+      opacity: 0.7;
+    }
+
+    .blog-filter-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .blog-filter-pill {
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 4px 12px;
+      background-color: var(--white);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .blog-filter-pill span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .blog-filter-pill-active {
+      border-color: var(--skyblue);
+      background-color: var(--skyblue);
+      color: var(--black);
+      transform: translateY(-1px);
+    }
+
+    /* TOP PICKS GRID */
+
+    .blog-card {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: var(--white);
+      height: 100%;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+      transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .blog-card-body {
+      padding: 14px 16px 14px;
+    }
+
+    .blog-card-body span {
+      display: block;
+    }
+
+    .blog-card-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--skyblue);
+      margin-bottom: 4px;
+    }
+
+    .blog-card-meta {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .blog-card-meta span {
+      opacity: 0.8;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--skyblue);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+    }
+
+    /* TOP BLOGS SECTION */
+
+    .blog-top-block {
+      /* background-color: var(--white); */
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    .top-feature-card {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: var(--white);
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-feature-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-feature-body {
+      padding: 14px 16px 16px;
+    }
+
+    .top-feature-body span {
+      display: block;
+    }
+
+    .top-feature-label {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--skyblue);
+      margin-bottom: 4px;
+    }
+
+    .top-feature-meta {
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+
+    .top-list-card {
+      border-radius: 14px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background-color: var(--white);
+      padding: 14px 16px 10px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-list-item {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .top-list-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .top-list-item span {
+      display: block;
+    }
+
+    .top-list-title {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .top-list-meta {
+      opacity: 0.8;
+    }
+
+    .top-list-tag-row {
+      margin-bottom: 4px;
+    }
+
+    .top-list-tag-row span {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--skyblue);
+    }
+
+    /* FOOTER – same model as contact */
+
+    .footer-cta {
+      background-color: var(--black);
+      color: var(--white);
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    .footer-cta p {
+      max-width: 650px;
+      margin: 0 auto 22px;
+      line-height: 1.7;
+      color: var(--white);
+    }
+
+    .footer-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 28px;
+      border-radius: 0;
+      border: 1px solid var(--skyblue);
+      background-color: var(--white);
+      color: var(--black);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 15px;
+    }
+
+    .footer-cta-btn i {
+      margin-left: 8px;
+    }
+
+    .footer-cta-btn:hover {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--skyblue);
+      transform: translateY(-2px);
+      box-shadow: 0 0 0 2px var(--skyblue);
+    }
+
+    .main-footer {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 18px 0 14px;
+      border-top: 1px solid var(--skyblue);
+    }
+
+    .footer-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-left: 10%;
+    }
+
+    .footer-links a {
+      color: var(--white);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 14px;
+    }
+
+    .footer-social a {
+      color: var(--white);
+      text-decoration: none;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      padding: 6px;
+      border-radius: 50%;
+    }
+
+    .footer-social a:hover {
+      background-color: var(--skyblue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .footer-divider {
+      border-color: var(--white);
+      margin: 12px 0 10px;
+    }
+
+    .footer-copy {
+      color: var(--white);
+      text-align: center;
+    }
+
+    @media (max-width: 767.98px) {
+      .footer-top-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+        margin-left: 0;
+      }
+    }
+
+    /* DARK THEME OVERRIDES */
+
+    html[data-theme="dark"] body {
+      background-color: #000000;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] body::after {
+      color: rgba(255, 255, 255, 0.05);
+    }
+
+    html[data-theme="dark"] .navbar {
+      background-color: #000000;
+    }
+
+    html[data-theme="dark"] .blog-search-box {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    html[data-theme="dark"] .blog-filter-pill {
+      background-color: #000000;
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #0ea5e9;
+    }
+
+    html[data-theme="dark"] .blog-card,
+    html[data-theme="dark"] .top-feature-card,
+    html[data-theme="dark"] .top-list-card {
+      background-color: #050816;
+      border-color: rgba(255, 255, 255, 0.24);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.9);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .top-list-item {
+      border-bottom-color: rgba(255, 255, 255, 0.2);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn {
+      background-color: #000000;
+      color: #ffffff;
+      border-color: var(--skyblue);
+    }
+
+    html[data-theme="dark"] .footer-cta-btn:hover {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    html[data-theme="dark"] .footer-links a {
+      color: #ffffff;
+    }
+
+@media (max-width: 1199.98px) {
+  .navbar-collapse {
+    text-align: center;
+  }
+
+  .navbar-collapse .navbar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center; 
+  }
+
+  .navbar-collapse .dropdown-menu {
+    min-width: 200px;
+    width: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+        margin-left: 51%;
+  }
+
+  .navbar-collapse .nav-link,
+  .navbar-collapse .dropdown-item {
+    padding: 10px 18px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar-collapse .navbar-nav {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.navbar-toggler {
+  border: 1px solid var(--white);
+  padding: .375rem .6rem;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.navbar-register-btn {
+  margin-left: 12px;
+  white-space: nowrap;
+}
+  </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-xl">
+  <div class="container">
+    <a class="navbar-brand text-white" href="index.html">
+      <img src="Images/colored-logo[1].png" alt="Compass Housing Society logo" class="navbar-logo">
+      <span>Compass Housing<br> Society</span>
+    </a>
+
+    <div class="d-flex align-items-center ms-auto order-lg-3">
+      <button id="themeToggleBtn" class="theme-toggle-btn" type="button" aria-label="Toggle dark mode">
+        <i id="themeToggleIcon" class="bi bi-moon"></i>
+      </button>
+
+      <a href="registerscreen.html"
+         class="btn btn-outline-info d-none d-xl-inline-flex align-items-center gap-2 text-white navbar-register-btn"
+         title="Register">
+        <i class="bi bi-person"></i>
+        <span>Register</span>
+      </a>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse order-lg-2" id="mainNav">
+      <ul class="navbar-nav mx-auto mt-2 mt-xl-0">
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="homeDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-house-door"></i> Home
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="homeDropdown">
+            <li><a class="dropdown-item" href="index.html">Home 1</a></li>
+            <li><a class="dropdown-item" href="home2.html">Home 2</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-info-circle"></i> Services
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="servicesDropdown">
+            <li><a class="dropdown-item" href="services.html">Services</a></li>
+            <li><a class="dropdown-item" href="services2.html">Services Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="projectsDropdown" role="button" data-bs-toggle="dropdown"
+             aria-expanded="false">
+            <i class="bi bi-kanban"></i> Blog
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="projectsDropdown">
+            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+            <li><a class="dropdown-item" href="blog2.html">Blog Details</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="aboutus.html">
+            <i class="bi bi-patch-check-fill text-skyblue"></i> About Us
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="contact.html"><i class="bi bi-telephone"></i> Contact</a>
+        </li>
+
+        <li class="nav-item d-xl-none mt-2">
+          <a href="registerscreen.html"
+             class="btn btn-outline-info d-flex align-items-center gap-2 w-100 text-white"
+             title="Register (mobile)">
+            <i class="bi bi-person"></i>
+            <span>Register</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  <main class="page-fade-in">
+    <!-- HERO / INTRO -->
+    <section class="blog-hero">
+      <div class="container">
+        <div class="blog-hero-inner">
+         
+          <h2 style="color: var(--skyblue);">Our Blog</h2>
+           <span class="section-tag"><b>Insights and Stories from the Real-Estate Floor</b></span>
+          <p>
+            Explore our collection of articles on city corridors, residential projects, and portfolio design.
+            Use the search box and category filters to jump straight to content that matches your plans.
+          </p>
+
+
+          <!-- FILTER PILLS -->
+          <div class="blog-filter-row">
+            <div class="blog-filter-pill blog-filter-pill-active" data-filter="all">
+              <span>Top picks</span>
+            </div>
+            <div class="blog-filter-pill" data-filter="city">
+              <span>City corridors</span>
+            </div>
+            <div class="blog-filter-pill" data-filter="investment">
+              <span>Investment</span>
+            </div>
+            <div class="blog-filter-pill" data-filter="enduse">
+              <span>End-use homes</span>
+            </div>
+            <div class="blog-filter-pill" data-filter="nri">
+              <span>NRI buying</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED / TOP PICKS -->
+    <section>
+      <div class="container">
+        <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <!-- <span class="section-tag">Top picks</span> -->
+            <h2 style="color: var(--skyblue);">Featured Real-Estate Reads</h2>
+          </div>
+          <span>Curated by the PropIQ advisory team.</span>
+        </div>
+
+        <div class="row g-4">
+          <!-- POST 1 -->
+          <div
+            class="col-md-4 blog-post-item"
+            data-category="city"
+            data-search="bengaluru apartments corridor whitefield north compare home search livability risk demand">
+            <div class="blog-card">
+              <img
+                src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80"
+                alt="City skyline with apartment towers">
+              <div class="blog-card-body">
+                <span class="blog-card-label">Apartments · Bengaluru</span>
+                <h3>Comparing Two Corridors for Your First Apartment</h3>
+                <p>
+                  A family weighs Whitefield against North Bengaluru using livability, risk and tenant demand
+                  instead of only launch-day offers.
+                </p>
+                <div class="blog-card-meta">
+                  <span>By Ananya · 7 min read</span>
+                  <span>Updated this quarter</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POST 2 -->
+          <div
+            class="col-md-4 blog-post-item"
+            data-category="investment"
+            data-search="home loan emi investment second property finance structure cash flow rental income">
+            <div class="blog-card">
+              <img
+                src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=80"
+                alt="Hands working with calculator and documents">
+              <div class="blog-card-body">
+                <span class="blog-card-label">Finance · Investment</span>
+                <h3>Planning EMIs When You Buy a Second Property</h3>
+                <p>
+                  Practical ways to structure down payments, EMIs and rental assumptions while upgrading from one flat
+                  to another.
+                </p>
+                <div class="blog-card-meta">
+                  <span>By Karthik · 8 min read</span>
+                  <span>Includes sample worksheet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- POST 3 -->
+          <div
+            class="col-md-4 blog-post-item"
+            data-category="nri"
+            data-search="nri buying site visits overseas chennai hyderabad advisor checklist remote purchase">
+            <div class="blog-card">
+              <img
+                src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=80"
+                alt="Agent explaining housing model to clients">
+              <div class="blog-card-body">
+                <span class="blog-card-label">NRI · Remote buying</span>
+                <h3>Managing Site Visits from Overseas Without Rushed Bookings</h3>
+                <p>
+                  How NRI families use local advisors, corridor dashboards and decision gates to avoid pressure
+                  bookings during short trips.
+                </p>
+                <div class="blog-card-meta">
+                  <span>By Meera · 6 min read</span>
+                  <span>Designed for NRI buyers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP BLOGS SECTION -->
+    <section class="blog-top-block">
+      <div class="container">
+        <div class="mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+           
+            <h2 style="color: var(--skyblue);">Dive into Our Top Blogs</h2>
+             <span class="section-tag"><b>Recommended reading</b></span>
+            <p>
+              Explore deeper guides on corridor selection, association health and portfolio design for real-estate.
+            </p>
+          </div>
+          <span>Use search and filters to narrow down articles.</span>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- BIG FEATURE CARD -->
+          <div
+            class="col-lg-7 blog-post-item"
+            data-category="enduse"
+            data-search="portfolio design job change move city rent vs own multi city real estate map">
+            <div class="top-feature-card">
+              <img
+                src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80"
+                alt="People reviewing property plans in an office">
+              <div class="top-feature-body">
+                <span class="top-feature-label">Portfolio design · Multi-city</span>
+                <h3>Building a Real-Estate Map That Survives Job Changes</h3>
+                <p>
+                  Instead of buying a home in every city you live in, create a simple map that decides where you
+                  should own, where you should rent, and when exits make sense.
+                </p>
+                <p class="top-feature-meta">
+                  Especially useful for senior professionals who expect relocations every few years but want property
+                  anchored in a few strong corridors.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT LIST CARD WITH SMALLER POSTS -->
+          <div class="col-lg-5">
+            <div class="top-list-card">
+              <div>
+                <div
+                  class="top-list-item blog-post-item"
+                  data-category="city"
+                  data-search="hyderabad kokapet kondapur corridor comparison investment flat rental ticket size">
+                  <div class="top-list-tag-row">
+                    <span>Corridor comparison · Hyderabad</span>
+                  </div>
+                  <span class="top-list-title">Kokapet or Kondapur: Which Fits Your First Investment Flat?</span>
+                  <span class="top-list-meta">
+                    5 min read · Corridor-by-corridor view of pricing, rental depth and upcoming infra.
+                  </span>
+                </div>
+
+                <div
+                  class="top-list-item blog-post-item"
+                  data-category="enduse"
+                  data-search="chennai resale apartment association health maintenance ageing society it belt owner">
+                  <div class="top-list-tag-row">
+                    <span>End-use homes · Chennai</span>
+                  </div>
+                  <span class="top-list-title">Checking Association Health Before Buying a Resale Apartment</span>
+                  <span class="top-list-meta">
+                    6 min read · Simple checklist for older societies near major IT corridors.
+                  </span>
+                </div>
+
+                <div
+                  class="top-list-item blog-post-item"
+                  data-category="investment"
+                  data-search="plots edge of city peripheral ring road long term hold risk infrastructure growth">
+                  <div class="top-list-tag-row">
+                    <span>Investment · Plotted projects</span>
+                  </div>
+                  <span class="top-list-title">When a Plot on the Edge of the City Actually Makes Sense</span>
+                  <span class="top-list-meta">
+                    7 min read · For buyers balancing higher risk with long timelines and infra visibility.
+                  </span>
+                </div>
+              </div>
+
+              <div class="mt-3 text-end">
+                <span class="section-tag">Tip</span>
+                <p>
+                  Type “Bengaluru”, “NRI”, “resale”, “plots” or any other keyword in the search bar to instantly
+                  filter matching stories above.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (same style as contact) -->
+  <footer class="main-footer">
+    <div class="container">
+      <section id="footer-contact" class="footer-cta">
+        <div class="container">
+          <p>
+    Thank you for considering PropIQ for your real estate journey. Whether you are buying your first home, upgrading, or building a long-term investment portfolio, our advisors are ready to assist you.
+          </p>
+          <button class="btn footer-cta-btn" onclick="window.location.href='contact.html'">
+            Get in touch <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <div class="footer-top-row">
+        <div class="footer-links">
+          <a href="aboutus.html">About us</a>
+          <a href="services.html">Services</a>
+          <a href="projects.html">Projects</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+
+      <hr class="footer-divider" />
+
+      <div class="footer-copy">
+        © 2025 PropIQ. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- SEARCH + FILTER SCRIPT -->
+  <script>
+    (function () {
+      const searchInput = document.getElementById('blogSearchInput');
+      const filterPills = document.querySelectorAll('.blog-filter-pill');
+      const posts = document.querySelectorAll('.blog-post-item');
+
+      function getActiveFilter() {
+        const active = document.querySelector('.blog-filter-pill-active');
+        return active ? active.getAttribute('data-filter') : 'all';
+      }
+
+      function filterPosts() {
+        const term = (searchInput.value || '').toLowerCase().trim();
+        const activeFilter = getActiveFilter();
+
+        posts.forEach(post => {
+          const category = (post.getAttribute('data-category') || 'all').toLowerCase();
+          const searchData = (post.getAttribute('data-search') || '').toLowerCase();
+          const matchesSearch = !term || searchData.indexOf(term) !== -1;
+          const matchesFilter = activeFilter === 'all' || category === activeFilter;
+
+          if (matchesSearch && matchesFilter) {
+            post.style.display = '';
+          } else {
+            post.style.display = 'none';
+          }
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterPosts);
+      }
+
+      filterPills.forEach(pill => {
+        pill.addEventListener('click', function () {
+          filterPills.forEach(p => p.classList.remove('blog-filter-pill-active'));
+          pill.classList.add('blog-filter-pill-active');
+          filterPosts();
+        });
+      });
+
+      filterPosts();
+    })();
+  </script>
+
+  <!-- DARK MODE SCRIPT (same logic as other pages) -->
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const icon = document.getElementById('themeToggleIcon');
+
+      function setTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          icon.classList.remove('bi-moon');
+          icon.classList.add('bi-sun');
+        } else {
+          icon.classList.remove('bi-sun');
+          icon.classList.add('bi-moon');
+        }
+      }
+
+      const savedTheme = localStorage.getItem('propIQ-theme') || 'light';
+      setTheme(savedTheme);
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const current = htmlEl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+          const next = current === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          localStorage.setItem('propIQ-theme', next);
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
